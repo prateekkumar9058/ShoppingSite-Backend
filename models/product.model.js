@@ -1,36 +1,44 @@
 const mongoose = require("mongoose");
 
-const ProductSchema = new mongoose.Schema({
-  products: [
-    {
-      imageURL: {
-        type: String,
-        required: true,
-      },
-      category: {
-        type: String,
-        required: true,
-      },
-      name: {
-        type: String,
-        required: true,
-      },
-      rating: {
-        type: Number,
-        required: true,
-      },
-      price: {
-        type: Number,
-        required: true,
-      },
-      discount: String,
-      description: {
-        type: String,
-      },
+const ProductSchema = new mongoose.Schema(
+  {
+    imageURL: {
+      type: String,
+      required: true,
     },
-  ],
-});
+    category: {
+      type: String,
+      required: true,
+    },
+    name: {
+      type: String,
+      required: true,
+    },
+    rating: {
+      type: Number,
+      required: true,
+    },
+    price: {
+      type: Number,
+      required: true,
+    },
+    discount: String,
+    description: {
+      type: String,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
 
-const Product = mongoose.model("Product", ProductSchema);
+const ProductsSchema = new mongoose.Schema({
+  products: {
+    type: [ProductSchema],
+    default: [],
+  }
+})
 
-module.exports = Product;
+const Products = mongoose.model("Products", ProductsSchema);
+
+module.exports = Products;
