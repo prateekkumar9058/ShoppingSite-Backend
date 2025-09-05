@@ -1,8 +1,13 @@
 const mongoose = require("mongoose");
 
 const CategorySchema = new mongoose.Schema({
-  categoryName: String,
-  imageURL: String,
+  categories: [
+    {
+        id: Number,
+        category: String,
+        imageUrl: String,
+    },
+  ],
 });
 
 const Category = mongoose.model("Category", CategorySchema);
