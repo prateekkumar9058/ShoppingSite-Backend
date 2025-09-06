@@ -705,16 +705,6 @@ const productsData = {
   ],
 };
 
-//const addCategories = async () => {
-  try {
-    const newData = new Category();
-    const savedData = await newData.save();
-    console.log("Data saved successfully", savedData);
-  } catch (error) {
-    console.log("Error in saving the data");
-  }
-};
-
 const addProducts = async () => {
   try {
     const newData = new Products(productsData);
@@ -731,17 +721,28 @@ const addProducts = async () => {
 
 app.get("/products", async (req, res) => {
   try {
-    const products = await Products.find()
-    if (Products.length != 0){
-      res.json(products)
+    const products = await Products.find();
+    if (Products.length != 0) {
+      res.json(products);
+    } else {
+      res.status(404).json({ error: "Failed to fetch products " });
     }
-    else{
-      res.status(404).json({error: "Failed to fetch products "})
+  } catch (error) {}
+});
+
+app.get("/products/:productId", async (req, res) => {
+  try {
+    const product = await Products.findOneById(req.params.productId);
+
+    if (product) {
+      res.json(product);
+    } else {
+      res.status(404).json({ error: "Product not found" });
     }
   } catch (error) {
-    
+    console.log("Falied to fetch product.");
   }
-})
+});
 
 app.get("/", (req, res) => {
   res.send("Hello CodeSandbox!");
