@@ -731,14 +731,10 @@ app.get("/products", async (req, res) => {
 });
 
 app.get("/products/:productId", async (req, res) => {
+  const productId = req.params.productId
   try {
-    const product = await Products.findOneById(req.params.productId);
-
-    if (product) {
-      res.json(product);
-    } else {
-      res.status(404).json({ error: "Product not found" });
-    }
+    const products = await Products.findOne();
+    
   } catch (error) {
     console.log("Falied to fetch product.");
   }
