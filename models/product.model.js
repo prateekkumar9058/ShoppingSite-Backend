@@ -22,10 +22,12 @@ const ProductSchema = new mongoose.Schema(
       type: Number,
       required: true,
     },
-    discount: String,
-    description: {
-      type: String,
-    },
+    discount: Number,
+    description: [
+      {
+        type: String,
+      },
+    ],
   },
   {
     timestamps: true,
@@ -36,8 +38,8 @@ const ProductsSchema = new mongoose.Schema({
   products: {
     type: [ProductSchema],
     default: [],
-  }
-})
+  },
+});
 
 const Products = mongoose.model("Products", ProductsSchema);
 
