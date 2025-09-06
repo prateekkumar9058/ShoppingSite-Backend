@@ -731,14 +731,53 @@ app.get("/products", async (req, res) => {
 });
 
 app.get("/products/:productId", async (req, res) => {
-  const productId = req.params.productId
+  const productId = req.params.productId;
   try {
     const products = await Products.findOne();
-    
+
+    const product = products.products.id(productId);
+
+    if (product) {
+      res.json(product);
+    } else {
+      res.status(404).json({ error: "Product not found" });
+    }
   } catch (error) {
     console.log("Falied to fetch product.");
   }
 });
+
+app.get("/categories", async (req, res) => {
+  try {
+    const categories = await Category.findOne()
+    if (categories){
+      res.json(categories)
+    }
+    else{
+      res.status(404).json({error: "Categories does not exists"})
+    }
+  } catch (error) {
+    console.log("Falied to fetch categories")
+  }
+})
+
+app.get("/categories/:categoryId", async (req, res) => {
+  const categoryId = req.params.categoryId
+  try {
+    const categories = await Category.findOne()
+    
+    const category = categories.categories.id(categoryId)
+
+    if (category){
+      res.json(category)
+    }
+    else{
+      res.status(404).json({error: "Category not found."})
+    }
+  } catch (error) {
+    console.log("Falied to fetch categories")
+  }
+})
 
 app.get("/", (req, res) => {
   res.send("Hello CodeSandbox!");
