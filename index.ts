@@ -1,6 +1,16 @@
 import express from "express";
 const app = express();
 const port = 3000;
+const cors = require("cors");
+
+app.use(express.json())
+
+const corsOptions = {
+  origin: "*",
+  credentials: true,
+};
+
+app.use(cors(corsOptions));
 
 const { initializeDatabase } = require("./db/db.connect");
 const Category = require("./models/category.model");
@@ -749,35 +759,33 @@ app.get("/products/:productId", async (req, res) => {
 
 app.get("/categories", async (req, res) => {
   try {
-    const categories = await Category.findOne()
-    if (categories){
-      res.json(categories)
-    }
-    else{
-      res.status(404).json({error: "Categories does not exists"})
+    const categories = await Category.findOne();
+    if (categories) {
+      res.json(categories);
+    } else {
+      res.status(404).json({ error: "Categories does not exists" });
     }
   } catch (error) {
-    console.log("Falied to fetch categories")
+    console.log("Falied to fetch categories");
   }
-})
+});
 
 app.get("/categories/:categoryId", async (req, res) => {
-  const categoryId = req.params.categoryId
+  const categoryId = req.params.categoryId;
   try {
-    const categories = await Category.findOne()
-    
-    const category = categories.categories.id(categoryId)
+    const categories = await Category.findOne();
 
-    if (category){
-      res.json(category)
-    }
-    else{
-      res.status(404).json({error: "Category not found."})
+    const category = categories.categories.id(categoryId);
+
+    if (category) {
+      res.json(category);
+    } else {
+      res.status(404).json({ error: "Category not found." });
     }
   } catch (error) {
-    console.log("Falied to fetch categories")
+    console.log("Falied to fetch categories");
   }
-})
+});
 
 app.get("/", (req, res) => {
   res.send("Hello CodeSandbox!");
